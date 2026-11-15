@@ -1,0 +1,53 @@
+# HLE implementations in src/hle (not generated stubs).
+
+# SysMemUserForUser
+sceKernelSetCompiledSdkVersion
+sceKernelSetCompilerVersion
+
+# ThreadManForUser
+sceKernelCreateThread
+sceKernelStartThread
+sceKernelCheckCallback
+sceKernelExitThread
+
+# UtilsForUser
+sceKernelDcacheWritebackAll
+
+# Display
+sceDisplaySetMode
+sceDisplayGetFramePerSec
+sceDisplaySetHoldMode
+sceDisplaySetFrameBuf
+sceDisplayGetVcount
+sceDisplayWaitVblankStart
+sceDisplayGetCurrentHcount
+
+# GE
+sceGeEdramGetAddr
+sceGeEdramSetAddrTranslation
+sceGeListEnQueue
+sceGeListSync
+sceGeDrawSync
+
+# UMD
+sceUmdCheckMedium
+sceUmdActivate
+sceUmdDeactivate
+sceUmdWaitDriveStat
+sceUmdGetDriveStat
+sceUmdGetErrorStat
+sceUmdRegisterUMDCallBack
+sceUmdUnRegisterUMDCallBack
+sceUmdReplaceProhibit
+
+# Ctrl
+sceCtrlSetSamplingCycle
+sceCtrlSetSamplingMode
+sceCtrlGetSamplingMode
+sceCtrlReadBufferPositive
+
+# GE
+sceGeEdramGetSize
+
+# Kernel
+sceKernelTerminateDeleteThread

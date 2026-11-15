@@ -1,0 +1,178 @@
+﻿{
+    "Startup":  [
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "MuMuPlayerGlobal",
+                        "Value":  "\"C:\\Program Files\\Netease\\MuMuPlayer\\nx_main\\MuMuNxMain.exe\" --auto-run"
+                    },
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "Steam",
+                        "Value":  "\"C:\\Program Files (x86)\\Steam\\steam.exe\" -silent"
+                    },
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "EpicGamesLauncher",
+                        "Value":  "\"C:\\Program Files\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe\" -silent -launchcontext=boot"
+                    },
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "EADM",
+                        "Value":  "\"C:\\Program Files\\Electronic Arts\\EA Desktop\\EA Desktop\\EALauncher.exe\" -silentOs"
+                    },
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "Discord",
+                        "Value":  "\"C:\\Users\\muril\\AppData\\Local\\Discord\\Update.exe\" --processStart Discord.exe --process-start-args \"--start-inactive\""
+                    },
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "Spotify",
+                        "Value":  "\"C:\\Users\\muril\\AppData\\Roaming\\Spotify\\Spotify.exe\" --autostart --minimized"
+                    },
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "RobloxPlayerBeta",
+                        "Value":  "\"C:\\Users\\muril\\AppData\\Local\\Roblox\\Versions\\version-5a21b87bbc2641cf\\RobloxPlayerBeta.exe\" --launch-to-tray"
+                    },
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "com.overwolf.curseforge",
+                        "Value":  "\"C:\\Users\\muril\\AppData\\Local\\Programs\\CurseForge Windows\\CurseForge.exe\" --minimized"
+                    },
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "FilmoraTray",
+                        "Value":  "\"C:\\Users\\muril\\AppData\\Local\\Wondershare\\Wondershare Filmora\\15.7.3.20745\\FilmoraTray.exe\" --autostart"
+                    },
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "Proton VPN",
+                        "Value":  "C:\\Program Files\\Proton\\VPN\\ProtonVPN.Launcher.exe \"----ms-protocol:ms-encodedlaunch:App?ContractId=Windows.StartupTask\u0026TaskId=Proton%20VPN\""
+                    },
+                    {
+                        "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "MicrosoftEdgeAutoLaunch_A10130C44051D192E1307E3129AAFE3A",
+                        "Value":  "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --no-startup-window --win-session-start"
+                    },
+                    {
+                        "Path":  "HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run",
+                        "Name":  "SunJavaUpdateSched",
+                        "Value":  "\"C:\\Program Files (x86)\\Common Files\\Java\\Java Update\\jusched.exe\""
+                    }
+                ],
+    "Services":  [
+                     {
+                         "Name":  "DiagTrack",
+                         "StartType":  "Automatic"
+                     },
+                     {
+                         "Name":  "dmwappushservice",
+                         "StartType":  "Manual"
+                     },
+                     {
+                         "Name":  "TabletInputService",
+                         "StartType":  "Automatic"
+                     }
+                 ],
+    "RegValues":  [
+                      {
+                          "Path":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+                          "Name":  "AllowTelemetry",
+                          "Existed":  false,
+                          "Value":  null,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+                          "Name":  "Enabled",
+                          "Existed":  true,
+                          "Value":  1,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                          "Name":  "SilentInstalledAppsEnabled",
+                          "Existed":  true,
+                          "Value":  1,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                          "Name":  "SubscribedContent-338388Enabled",
+                          "Existed":  true,
+                          "Value":  1,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                          "Name":  "SubscribedContent-338389Enabled",
+                          "Existed":  true,
+                          "Value":  1,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                          "Name":  "SoftLandingEnabled",
+                          "Existed":  true,
+                          "Value":  1,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+                          "Name":  "DODownloadMode",
+                          "Existed":  false,
+                          "Value":  null,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+                          "Name":  "BingSearchEnabled",
+                          "Existed":  false,
+                          "Value":  null,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+                          "Name":  "CortanaConsent",
+                          "Existed":  false,
+                          "Value":  null,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\Software\\Microsoft\\GameBar",
+                          "Name":  "AutoGameModeEnabled",
+                          "Existed":  false,
+                          "Value":  null,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\Software\\Microsoft\\GameBar",
+                          "Name":  "AllowAutoGameMode",
+                          "Existed":  false,
+                          "Value":  null,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\System\\GameConfigStore",
+                          "Name":  "GameDVR_Enabled",
+                          "Existed":  true,
+                          "Value":  0,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\default\\ApplicationManagement\\AllowGameDVR",
+                          "Name":  "value",
+                          "Existed":  true,
+                          "Value":  1,
+                          "Type":  "DWord"
+                      },
+                      {
+                          "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+                          "Name":  "AppCaptureEnabled",
+                          "Existed":  true,
+                          "Value":  0,
+                          "Type":  "DWord"
+                      }
+                  ]
+}

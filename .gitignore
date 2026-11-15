@@ -1,0 +1,30 @@
+# Build outputs
+port/build/
+port/build_clang/
+port/build_nmake/
+
+# Ghidra project (can be regenerated from scripts)
+ghidra_proj/.ghidra/
+ghidra_proj/mhx.gpr
+ghidra_proj/mhx/
+
+# Extracted ISO data (can be regenerated from ISO)
+Extraido/
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary
+*.tmp
+*.temp

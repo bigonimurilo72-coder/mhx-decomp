@@ -1,0 +1,37 @@
+// FUN_089360bc @ 089360bc (size 464)
+
+/* WARNING: Removing unreachable block (ram,0x089361ec) */
+/* WARNING: Removing unreachable block (ram,0x08936174) */
+/* WARNING: Removing unreachable block (ram,0x089361b0) */
+/* WARNING: Removing unreachable block (ram,0x08936228) */
+
+void FUN_089360bc(int param_1)
+
+{
+  byte bVar1;
+  int iVar2;
+  float fVar3;
+  
+  FUN_08806918();
+  iVar2 = (uint)*(byte *)(param_1 + 0x6b) * 0xc;
+  *(undefined1 *)(param_1 + 0x6c) = 1;
+  *(undefined4 *)(param_1 + 0x44) = *(undefined4 *)(&DAT_089bb2cc + iVar2);
+  *(undefined4 *)(param_1 + 0x48) = *(undefined4 *)(&DAT_089bb2d0 + iVar2);
+  *(undefined4 *)(param_1 + 0x4c) = *(undefined4 *)(&DAT_089bb2d4 + iVar2);
+  *(undefined4 *)(param_1 + 0x54) = 0xbe19999a;
+  fVar3 = *(float *)(param_1 + 0x44);
+  bVar1 = FUN_08922efc(&DAT_08a27878);
+  *(float *)(param_1 + 0x44) = fVar3 + ((float)bVar1 * 0.5 * 0.00390625 - 1.0);
+  fVar3 = *(float *)(param_1 + 0x48);
+  bVar1 = FUN_08922efc(&DAT_08a27878);
+  *(float *)(param_1 + 0x48) = fVar3 + ((float)bVar1 * 0.5 * 0.00390625 - 1.0);
+  fVar3 = *(float *)(param_1 + 0x4c);
+  bVar1 = FUN_08922efc(&DAT_08a27878);
+  *(float *)(param_1 + 0x4c) = fVar3 + ((float)bVar1 * 0.5 * 0.00390625 - 1.0);
+  fVar3 = *(float *)(param_1 + 0x54);
+  bVar1 = FUN_08922efc(&DAT_08a27878);
+  *(undefined1 *)(param_1 + 0x24) = 1;
+  *(float *)(param_1 + 0x54) = fVar3 + ((float)bVar1 * 0.02 * 0.00390625 - 0.04);
+  return;
+}
+

@@ -1,0 +1,29 @@
+// FUN_08849978 @ 08849978 (size 264)
+
+void FUN_08849978(int param_1)
+
+{
+  short sVar1;
+  
+  FUN_08806918();
+  *(undefined1 *)(param_1 + 0x6c) = 1;
+  *(ushort *)(param_1 + 0x14c) = *(ushort *)(param_1 + 0x14c) | 1;
+  *(undefined1 *)(param_1 + 0x24) = 1;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  *(ushort *)(param_1 + 0x14c) = *(ushort *)(param_1 + 0x14c) | 4;
+  FUN_0880da90(0x40400000,0x40a00000,0,0,0xc0200000,0,0,param_1,param_1 + 0x14c);
+  sVar1 = *(short *)(param_1 + 0x66);
+  if ((sVar1 + 0x4000U & 0x8000) == 0) {
+    FUN_08926514(0x40000000,sVar1,param_1 + 0x44);
+  }
+  else {
+    FUN_08926514(0x40000000,sVar1,param_1 + 0x44);
+    *(undefined4 *)(param_1 + 0x48) = 0;
+  }
+  *(undefined4 *)(param_1 + 0x54) = 0xbe19999a;
+  FUN_08804544(param_1,0x2001c);
+  *(undefined4 *)(param_1 + 0x38) = *(undefined4 *)(DAT_08a27a00 + 0x2c);
+  FUN_08849c04(param_1);
+  return;
+}
+

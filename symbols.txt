@@ -1,0 +1,42 @@
+# Symbols found so far for BOOT.BIN (Mega Man - Maverick Hunter X, USA)
+# Format: address name
+# address = 0x08804000 + ELF vaddr
+# Add one line per renamed function; keep this file as the project's "dictionary".
+
+# --- boot / thread setup -------------------------------------------------
+0x08980f34 module_start
+0x08980ff0 user_main
+
+# --- C runtime (newlib) --------------------------------------------------
+# Identified from the decompiled bodies; this is the libc blob at 0x0898A84C+.
+0x0898c444 abort
+0x0898c45c atexit
+0x0898c500 exit
+
+0x0898c5ac malloc
+0x0898c5d0 free
+
+0x0898c5f4 memcpy
+0x0898c634 memset
+0x0898c668 strcat
+0x0898c6c4 strcpy
+0x0898c708 strlen
+0x0898c72c strncmp
+0x0898c7f4 strrev
+0x0898c860 itoa
+
+0x0898c1c0 fprintf
+0x0898c248 printf
+0x0898c2a4 vsprintf
+0x0898c314 _vsprintf_r
+0x0898c3dc vsnprintf
+0x0898d084 fwrite
+
+# --- float math (soft-float helpers) -------------------------------------
+0x0898acc0 sqrtf
+0x0898ae00 cosf
+0x0898b76c sinf
+0x0898b86c logf
+0x0898bb4c fabsf
+0x0898bca4 ldexpf
+0x0898be60 copysignf

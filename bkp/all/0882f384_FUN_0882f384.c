@@ -1,0 +1,22 @@
+// FUN_0882f384 @ 0882f384 (size 220)
+
+void FUN_0882f384(undefined1 *param_1)
+
+{
+  FUN_089228f4(&DAT_08a33820);
+  FUN_08922f74(&DAT_08a27310,1);
+  FUN_0898054c(&DAT_08a27a18);
+  FUN_08980624(&DAT_08a27a18,1);
+  FUN_08980624(&DAT_08a27a18,2);
+  FUN_089168a0(&DAT_089f22e0);
+  FUN_08916944(&DAT_089f22e0);
+  FUN_08917470(&DAT_089f22e0);
+  FUN_08916284(&DAT_089f22e0,0xe,0);
+  FUN_08923024(&DAT_08a27310,0xc,0,"rockx/x_title.ldt");
+  FUN_089233ac(&DAT_08a27310);
+  FUN_08916054(&DAT_089f22e0,0xe);
+  *param_1 = 0;
+  param_1[1] = 0;
+  return;
+}
+
