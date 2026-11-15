@@ -283,7 +283,6 @@ static void mhx_game_boot_init(void) {
 
 /* ---- engine init (FUN_08925B64) --------------------------------------- */
 static void mhx_game_engine_init(void) {
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init start");
 	u8 *state = g_state;
 	state[5] = 0;
 	*(u32 *)(state + 0x10) = 0;
@@ -293,46 +292,28 @@ static void mhx_game_engine_init(void) {
 	*(u32 *)(state + 8) = edram;
 	*(u32 *)(state + 0x2c) = 0;
 
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after state setup");
+	mhx_vram_init_frame_buf_backing();
 	mhx_frame_swap((u32 *)state);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after frame_swap");
 	mhx_vram_pool_init((mhx_vram_pool *)(uptr)(state + 0x53a4), 0x9200000, 0x20000);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_pool_init 1");
 	mhx_vram_pool_init((mhx_vram_pool *)(uptr)(state + 0x5570), 0x9220000, 0x100000);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_pool_init 2");
 	mhx_vram_pool_init((mhx_vram_pool *)(uptr)(state + 0x573c), 0x9320000, 0x200000);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_pool_init 3");
 	mhx_vram_pool_init((mhx_vram_pool *)(uptr)(state + 0x5908), 0x9520000, 0x5a0000);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_pool_init 4");
 	mhx_vram_pool_init((mhx_vram_pool *)(uptr)(state + 0x5570), 0x9220000, 0x100000);
 	mhx_vram_pool_init((mhx_vram_pool *)(uptr)(state + 0x573c), 0x9320000, 0x200000);
 	mhx_vram_pool_init((mhx_vram_pool *)(uptr)(state + 0x5908), 0x9520000, 0x5a0000);
 	mhx_vram_init_slots(g_dat_08a27a18);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_init_slots");
 	mhx_vram_alloc_slot(g_dat_08a27a18, 0, *(int *)(state + 8) + 0x154000, 0x30000);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_alloc_slot 0");
 	mhx_vram_alloc_slot(g_dat_08a27a18, 1, *(int *)(state + 8) + 0x184000, 0x10000);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_alloc_slot 1");
 	mhx_vram_alloc_slot(g_dat_08a27a18, 2, *(int *)(state + 8) + 0x194000, 0x6c000);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_alloc_slot 2");
 	mhx_vram_bind_slot(g_dat_08a27a18, 0);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_bind_slot 0");
 	mhx_vram_bind_slot(g_dat_08a27a18, 1);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_bind_slot 1");
 	mhx_vram_bind_slot(g_dat_08a27a18, 2);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after vram_bind_slot 2");
 
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init before sub_08922f30");
 	sub_08922f30(g_dat_08a27310);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after sub_08922f30");
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init before sub_08917e7c");
 	sub_08917e7c(g_dat_08a32ed8);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after sub_08917e7c");
 	g_dat_08a34378 = (s32)0xffffffff;
 
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init before mhx_view_init");
 	mhx_view_init(g_view_state);
-	mhx_platform_log(MHX_LOG_DEBUG, "engine_init after mhx_view_init");
 	mhx_view_set_scene(g_view_state, 0);
 	mhx_view_set_viewport(g_view_state, 0x800, 0x800, 0x1e0, 0x110);
 	mhx_view_set_scissor(g_view_state, 0, 3000, 0, 0);
@@ -430,11 +411,8 @@ static void mhx_game_engine_loop(void) {
 		mhx_gcmd_list_relink((mhx_gcmd_list *)(uptr)g_dat_08a32218, state[6]);
 
 		/* New subsystem calls replacing stubs. */
-		mhx_platform_log(MHX_LOG_DEBUG, "before input_update");
 		mhx_input_update(g_input_slots);
-		mhx_platform_log(MHX_LOG_DEBUG, "before anim_tick");
 		mhx_anim_tick(&g_anim_state);
-		mhx_platform_log(MHX_LOG_DEBUG, "before task_pump");
 		mhx_task_pump(&g_task_queue);
 
 		/* Update all active objects. */

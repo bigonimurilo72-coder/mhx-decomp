@@ -64,6 +64,17 @@ int sceCtrlSetSamplingMode(void);
 int sceCtrlGetSamplingMode(void);
 int sceCtrlReadBufferPositive(void *buffer, int count);
 
+/* ---- sceUmdUser ------------------------------------------------------- */
+int sceUmdCheckMedium(void);
+int sceUmdActivate(int mode, const char *drive);
+int sceUmdDeactivate(int mode);
+int sceUmdWaitDriveStat(int stat);
+int sceUmdGetDriveStat(void);
+int sceUmdGetErrorStat(void);
+int sceUmdRegisterUMDCallBack(int cbid);
+int sceUmdUnRegisterUMDCallBack(int cbid);
+int sceUmdReplaceProhibit(void);
+
 /* ---- internal HLE bookkeeping (used by the backend/tests) -------------- */
 u32 mhx_hle_compiled_sdk_version(void);
 u32 mhx_hle_compiler_version(void);

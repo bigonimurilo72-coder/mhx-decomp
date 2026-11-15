@@ -35,3 +35,12 @@ u32 mhx_vram_reserve(u32 *state_words, u32 size);
 /* Builds the 12-word terminating list, points the display at the new frame
  * buffer and splices the list into `list`. */
 void mhx_frame_present(u32 *state_words, mhx_gcmd_list *list);
+
+/* ---- host-side VRAM translation ----------------------------------------- */
+/* Translate a PSP VRAM address (0x09000000-0x09FFFFFF) to a host pointer.
+ * Returns NULL for addresses outside the backed range. */
+void *mhx_vram_to_host(u32 vram_addr);
+
+/* Initialize the host-side backing store for the frame buffer region
+ * (0x09000000-0x09100000). Must be called before any VRAM translation. */
+void mhx_vram_init_frame_buf_backing(void);

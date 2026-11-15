@@ -11,6 +11,7 @@
  * original issues, not an approximation.
  */
 
+#include <stdlib.h>
 #include <string.h>
 
 #include "mhx/frame.h"
@@ -19,6 +20,35 @@
 #include "mhx/mem.h"
 #include "mhx/platform.h"
 #include "mhx/view.h"
+
+/* Host-side backing for the frame buffer VRAM region (0x09000000-0x09100000).
+ * This 1 MiB region is used by the bump allocator for the double-buffered frame
+ * data and the projection command block. On the real PSP it is directly
+ * addressable; on the host we back it with malloc. */
+#define MHX_FRAMEBUF_VRAM_BASE  0x09000000u
+#define MHX_FRAMEBUF_VRAM_SIZE  0x00100000u /* 1 MiB */
+#define MHX_FRAMEBUF_VRAM_LIMIT (MHX_FRAMEBUF_VRAM_BASE + MHX_FRAMEBUF_VRAM_SIZE)
+
+static u8 *g_framebuf_backing = NULL;
+
+void mhx_vram_init_frame_buf_backing(void) {
+	if (g_framebuf_backing == NULL) {
+		g_framebuf_backing = calloc(1, MHX_FRAMEBUF_VRAM_SIZE);
+		if (g_framebuf_backing == NULL) {
+			mhx_platform_log(MHX_LOG_ERROR, "failed to allocate frame buffer backing store");
+		}
+	}
+}
+
+void *mhx_vram_to_host(u32 vram_addr) {
+	if (vram_addr < MHX_FRAMEBUF_VRAM_BASE || vram_addr >= MHX_FRAMEBUF_VRAM_LIMIT) {
+		return NULL;
+	}
+	if (g_framebuf_backing == NULL) {
+		return NULL;
+	}
+	return g_framebuf_backing + (vram_addr - MHX_FRAMEBUF_VRAM_BASE);
+}
 
 /* ---- FUN_08925B10: advance one frame ------------------------------------ */
 

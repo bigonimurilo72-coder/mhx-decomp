@@ -173,9 +173,16 @@ void mhx_view_submit_projection(u8 *view, u32 *state_words, struct mhx_gcmd_list
 		return;
 	}
 
-	mhx_view_build_projection(view, (u32 *)(uptr)addr);
+	/* Translate VRAM address to host pointer for writing the projection block. */
+	void *host_ptr = mhx_vram_to_host(addr);
+	if (host_ptr == NULL) {
+		mhx_platform_log(MHX_LOG_ERROR, "failed to translate VRAM addr 0x%08x to host ptr", addr);
+		return;
+	}
+	mhx_view_build_projection(view, (u32 *)host_ptr);
 
-	/* FUN_0895CF00(state, addr, pair, 2): splice the block in at index 2. */
+	/* FUN_0895CF00(state, addr, pair, 2): splice the block in at index 2.
+	 * The GE expects the VRAM address in the display list, so we pass `addr`. */
 	mhx_gcmd_list_replace(list, addr, pair, 2);
 
 	/* Then relay the two scene lists (0x100-entry and 5-entry) into the
